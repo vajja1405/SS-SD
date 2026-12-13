@@ -433,3 +433,37 @@ on a generated video. `annotation_ui/src/geometry.test.ts` covers box geometry. 
 has a Playwright flow on Chromium, Firefox and WebKit: it draws boxes with the mouse, accepts pre-labels
 with the keyboard, moves, resizes and deletes a box, and exports. The `Box annotation` workflow runs
 all of it in CI.
+
+## Moment search: featurize, search, evaluate, gate (December 12, 2026)
+
+Find moments that look and move like a given moment, from other surgeons, and measure how often the results
+show the same gesture. Full write-up with every table: [`docs/moment-search.md`](docs/moment-search.md).
+
+![Moments like B001 frame 800](docs/images/moments-like-B001-f800.jpg)
+
+- **Featurize once** (`scripts/featurize_moments.py`, `src/suturing_pipeline/moments/`). Every 10th frame of
+  all 39 Suturing trials (12,922 labeled frames) gets a CLIP ViT-B/32 image vector and a robot-motion
+  descriptor from the kinematics, stored as versioned Parquet shards keyed by input-file hashes and encoder
+  id. Re-runs skip finished trials; a changed transcription rebuilds one trial; a new encoder gets its own
+  shards. 12.6 frames/s end to end on a laptop CPU, 1.5 KB per frame.
+- **Evaluate without leakage** (`scripts/eval_moments.py`). Leave one surgeon out, 600 queries balanced
+  across 10 gestures, chance 9.7%. Top-10 precision: image only 24.1%, robot motion 41.0%, motion + pose
+  48.1%, **image + motion + pose 49.0%**; a linear probe on the fused features reaches 0.580 macro-F1.
+  Zero-shot CLIP text search fails on this domain (1.7% accuracy) and is reported as such.
+- **Two-tier search.** A 50-frame shortlist from the motion descriptor, re-ranked with image features, keeps
+  44.7% vs 44.9% top-10 precision while computing image features for 0.4% of the corpus per query.
+- **Index.** FAISS HNSW recall@10 99.95% vs exact search, 0.23 ms vs 4.9 ms per query.
+- **Inference optimization, measured then not shipped.** The CLIP image tower exported to ONNX and quantized
+  to INT8 (following `optimize_encoder.py` above) is 75% smaller, but on this x64-emulated laptop it ran
+  slower than PyTorch, and end to end it cut image-only precision by 2.7 points (fused search unchanged).
+  The promotion gate rejected it: [`docs/int8-promotion-gate.txt`](docs/int8-promotion-gate.txt).
+- **Gates** (`configs/moments_gate.json`). A regression gate runs in CI against
+  `docs/moment-search-baseline.json`; a promotion gate decides whether a candidate encoder may replace the
+  reference. `tests/test_moments.py` (15 tests) runs on a synthetic dataset with no model download.
+
+```bash
+python scripts/featurize_moments.py --embedder clip
+python scripts/eval_moments.py --embedder-id clip-ViT-B-32-laion2b_s34b_b79k-torch-fp32-p1 --zero-shot --out docs/moment-search.json
+python scripts/check_moments_regression.py --metrics docs/moment-search.json
+python scripts/search_moments.py --like B001:800 --out docs/images/moments-like-B001-f800.jpg
+```

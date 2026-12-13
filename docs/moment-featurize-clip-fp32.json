@@ -1,0 +1,15 @@
+{
+ "embedder": "clip-ViT-B-32-laion2b_s34b_b79k-torch-fp32-p1",
+ "stride": 10,
+ "capture": "capture1",
+ "dtype": "float16",
+ "trials": 39,
+ "built": 38,
+ "skipped": 1,
+ "frames_built": 12366,
+ "wall_seconds": 979.8,
+ "seconds_decode": 42.2,
+ "seconds_embed": 922.5,
+ "frames_per_second_end_to_end": 12.62,
+ "bytes_on_disk": 19717965
+}

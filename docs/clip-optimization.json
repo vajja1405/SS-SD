@@ -1,0 +1,50 @@
+{
+ "machine": {
+  "processor": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "python": "3.13.6",
+  "python_platform": "win-amd64"
+ },
+ "model_bytes": {
+  "onnx_fp32": 351574846,
+  "onnx_int8": 88675083,
+  "onnx_int8_perchannel": 96169848
+ },
+ "runtimes": {
+  "torch_fp32": {
+   "embedder_id": "clip-ViT-B-32-laion2b_s34b_b79k-torch-fp32-p1",
+   "images": 256,
+   "batch": 32,
+   "images_per_s": 15.07,
+   "single_image_ms_p50": 122.76,
+   "cosine_to_reference_mean": 1.0,
+   "cosine_to_reference_min": 1.0
+  },
+  "onnx_fp32": {
+   "embedder_id": "clip-ViT-B-32-laion2b_s34b_b79k-onnx-fp32-25158db5-p1",
+   "images": 256,
+   "batch": 32,
+   "images_per_s": 11.52,
+   "single_image_ms_p50": 262.05,
+   "cosine_to_reference_mean": 1.0,
+   "cosine_to_reference_min": 1.0
+  },
+  "onnx_int8": {
+   "embedder_id": "clip-ViT-B-32-laion2b_s34b_b79k-onnx-int8-dbbb565a-p1",
+   "images": 256,
+   "batch": 32,
+   "images_per_s": 6.68,
+   "single_image_ms_p50": 447.1,
+   "cosine_to_reference_mean": 0.95888,
+   "cosine_to_reference_min": 0.86949
+  },
+  "onnx_int8_perchannel": {
+   "embedder_id": "clip-ViT-B-32-laion2b_s34b_b79k-onnx-int8pc-89f12240-p1",
+   "images": 256,
+   "batch": 32,
+   "images_per_s": 6.95,
+   "single_image_ms_p50": 383.06,
+   "cosine_to_reference_mean": 0.60336,
+   "cosine_to_reference_min": 0.51796
+  }
+ }
+}
