@@ -34,3 +34,8 @@ pytorch-fid
 # Inference optimization (scripts/optimize_encoder.py)
 onnx>=1.16
 onnxruntime>=1.18
+
+# Moment search (scripts/featurize_moments.py, eval_moments.py, optimize_clip.py)
+open_clip_torch
+faiss-cpu
+pyarrow

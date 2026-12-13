@@ -1,0 +1,16 @@
+{
+ "_comment": "Gates for moment search (scripts/check_moments_regression.py). 'regression' runs in CI: the current pipeline must not get worse than docs/moment-search-baseline.json. 'promotion' decides whether a candidate encoder (the 'compare' section, e.g. INT8 ONNX) may replace the reference. max_drop is measured against the baseline; min/max are absolute.",
+ "regression": [
+  {"path": "features.image.retrieval.precision_at_10_macro", "max_drop": 0.02},
+  {"path": "features.kin_motion.retrieval.precision_at_10_macro", "max_drop": 0.02},
+  {"path": "features.fused_full.retrieval.precision_at_10_macro", "max_drop": 0.02},
+  {"path": "features.fused_full.knn.macro_f1", "max_drop": 0.02},
+  {"path": "features.fused_full.linear_probe.macro_f1", "max_drop": 0.02},
+  {"path": "ann.recall_at_k", "min": 0.95}
+ ],
+ "promotion": [
+  {"path": "compare.cosine_mean", "min": 0.98},
+  {"path": "compare.image_gap_vs_reference", "max": 0.02},
+  {"path": "compare.fused_gap_vs_reference", "max": 0.02}
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "embedder": "clip-ViT-B-32-laion2b_s34b_b79k-onnx-int8-dbbb565a-p1",
+ "stride": 10,
+ "capture": "capture1",
+ "dtype": "float16",
+ "trials": 8,
+ "built": 8,
+ "skipped": 0,
+ "frames_built": 3636,
+ "wall_seconds": 622.9,
+ "seconds_decode": 11.8,
+ "seconds_embed": 607.3,
+ "frames_per_second_end_to_end": 5.84,
+ "bytes_on_disk": 5464322
+}

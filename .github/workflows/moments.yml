@@ -1,0 +1,21 @@
+name: Moment search
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies (no model download; tests use a synthetic dataset)
+        run: pip install numpy pandas pyarrow opencv-python-headless faiss-cpu scikit-learn pytest pyyaml
+      - name: Unit tests
+        run: pytest tests/test_moments.py -v
+      - name: Regression gate on the committed metrics
+        run: python scripts/check_moments_regression.py --metrics docs/moment-search-baseline.json --gate regression

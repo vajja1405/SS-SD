@@ -35,3 +35,7 @@ yolov8n.pt
 
 # Editor / tool state
 .cursor/plans/
+.venv/
+
+# Moment search: generated features and exported models
+/artifacts/
